@@ -9,7 +9,7 @@ class FoodAnalyserService:
         self.gemini_api = gemini_api
 
     async def analyze_food(self, image_file, mime_type: str):
-        with open('prompts/food_analysis_prompt.json', 'r', encoding='utf-8') as f:
+        with open('promts/food_analysis_prompt.json', 'r', encoding='utf-8') as f:
             prompts = json.load(f)
         analysis_text = await self.gemini_api.generate_content_with_image(
             image_file=image_file,

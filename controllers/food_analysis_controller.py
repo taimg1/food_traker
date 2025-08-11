@@ -1,11 +1,11 @@
-from fastapi import APIRouter, HTTPException
-from schemas.food_analysis_dto import FoodAnalysisResponseDTO, ImageFileDTO
+from fastapi import APIRouter, HTTPException, UploadFile, File
+from schemas.food_analysis_dto import FoodAnalysisResponseDTO
 from core.food_analyser_service import  FoodAnalyserServiceDependency
 
 router = APIRouter()
 
 @router.post("/analyze-food", response_model=FoodAnalysisResponseDTO)
-async def analyze_food(food_analyser_service: FoodAnalyserServiceDependency, image: ImageFileDTO):
+async def analyze_food(food_analyser_service: FoodAnalyserServiceDependency, image: UploadFile = File(...)):
     try:
         analysis_result = await food_analyser_service.analyze_food(
             image_file=image.file,
