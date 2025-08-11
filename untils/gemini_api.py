@@ -90,7 +90,6 @@ class GeminiApi:
             return None
 
     def clean_json_markdown(self, text: str) -> str:
-        """Очищує JSON від Markdown-обгортки."""
         pattern = r"```(?:json)?(.*?)```"
         match = re.search(pattern, text, re.DOTALL)
         if match:

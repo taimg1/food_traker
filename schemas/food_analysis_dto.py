@@ -1,5 +1,6 @@
 from pydantic import BaseModel
 from typing import List, Optional
+from fastapi import File, UploadFile
 
 class IngredientDTO(BaseModel):
     name: str
@@ -18,3 +19,6 @@ class FoodAnalysisResponseDTO(BaseModel):
     total_nutritional_info: NutritionalInfoDTO
     health_recommendations: Optional[str]
     possible_allergens: Optional[List[str]]
+
+class ImageFileDTO(BaseModel):
+    image: UploadFile = File(...)
